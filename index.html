@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AE Kahve · Taze kavrulmuş çekirdek harmanlar</title>
+<meta name="description" content="AE Kahve – Gold ve Lote Superior çekirdek kahve harmanları. Darıca / Kocaeli.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Bebas+Neue&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   AE Kahve – tek dosya site (HTML + CSS + JS)
+   Renkler ve ürün verileri aşağıda; ürün eklemek için
+   JS içindeki PRODUCTS dizisine yeni bir nesne eklemek yeterli.
+   ========================================================= */
+:root{
+  --cream:#f4ede3;
+  --cream-2:#ece2d4;
+  --paper:#fffaf3;
+  --espresso:#2b1a14;
+  --espresso-2:#3a241b;
+  --rust:#b5492a;
+  --rust-2:#9c3c20;
+  --caramel:#e08a4f;
+  --ink:#24160f;
+  --muted:#6f5b4f;
+  --gold:#a8832a;
+  --gold-bg:#e6c66a;
+  --gold-soft:#f3e3b0;
+  --green:#1f5a3a;
+  --green-dark:#173e2a;
+  --green-soft:#dcefe3;
+  --radius:18px;
+  --shadow:0 10px 30px rgba(43,26,20,.12);
+  --font:'Archivo',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --cond:'Bebas Neue','Oswald','Arial Narrow',sans-serif;
+  /* ürün sayfasında JS ile değişir */
+  --accent:var(--gold);
+  --accent-dark:#7a5d17;
+  --accent-bg:var(--gold-bg);
+  --accent-soft:var(--gold-soft);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);color:var(--ink);background:var(--cream);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img,svg{display:block;max-width:100%}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,textarea{font:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* ---------- Header ---------- */
+header.site{position:sticky;top:0;z-index:50;background:rgba(244,237,227,.94);backdrop-filter:blur(10px);border-bottom:1px solid rgba(43,26,20,.06)}
+.hdr{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px;padding:12px 20px 14px;max-width:1120px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:1.2rem;flex:1 0 100%}
+.brand svg{width:42px;height:42px}
+nav.main{display:flex;align-items:center;gap:22px;font-weight:600;font-size:.95rem}
+nav.main a{text-decoration:none}
+nav.main a.active{color:var(--rust)}
+.dd{position:relative}
+.dd-btn{display:flex;align-items:center;gap:6px;font-weight:600}
+.dd-btn svg{width:12px;transition:transform .2s}
+.dd.open .dd-btn svg{transform:rotate(180deg)}
+.dd-menu{position:absolute;top:calc(100% + 12px);left:-10px;min-width:260px;background:#fff;border-radius:14px;box-shadow:var(--shadow);padding:8px;display:none}
+.dd.open .dd-menu{display:block}
+.dd-menu a{display:flex;gap:12px;align-items:center;padding:10px;border-radius:10px}
+.dd-menu a:hover{background:var(--cream)}
+.dd-menu .sw{width:30px;height:34px;border-radius:6px;flex:none}
+.dd-menu b{display:block;font-size:.95rem}
+.dd-menu small{display:block;color:var(--muted);font-weight:500;font-size:.78rem}
+.cart-btn{display:inline-flex;align-items:center;gap:8px;background:var(--rust);color:#fff;padding:9px 16px;border-radius:999px;font-weight:700;font-size:.9rem;flex:none}
+.cart-btn svg{width:16px}
+@media(min-width:760px){
+  .brand{flex:0 0 auto}
+  nav.main{flex:1}
+}
+
+/* ---------- Buttons / chips ---------- */
+.btn-cond{display:inline-flex;align-items:center;justify-content:center;font-family:var(--cond);font-size:1.6rem;letter-spacing:.02em;padding:8px 22px 6px;border-radius:999px;text-decoration:none;line-height:1.1}
+.btn-rust{background:var(--rust);color:#fff}
+.btn-rust:hover{background:var(--rust-2)}
+.btn-ghost{display:inline-flex;align-items:center;gap:8px;border:1.5px solid currentColor;padding:10px 18px;border-radius:999px;font-weight:700;text-decoration:none;font-size:.95rem}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{padding:8px 14px;border-radius:999px;font-weight:600;font-size:.88rem}
+.eyebrow{font-size:.75rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
+
+/* ---------- Hero ---------- */
+.hero{background:var(--espresso);color:#f6ebde;padding:48px 0 40px;overflow:hidden}
+.hero-grid{display:grid;gap:28px}
+.hero .eyebrow{color:var(--caramel)}
+.hero h1{font-size:clamp(2.2rem,7vw,3.8rem);line-height:1.05;font-weight:900;margin:14px 0 18px;letter-spacing:-.01em}
+.hero h1 span{color:var(--caramel)}
+.hero p.lead{font-size:1.05rem;color:#e9dccd;max-width:520px}
+.hero .ctas{display:flex;flex-direction:column;align-items:flex-start;gap:14px;margin-top:26px}
+.hero .cup{max-width:440px;margin:0 auto;width:100%}
+.hero .chips{justify-content:center;margin-top:10px}
+.hero .chip{border:1px solid rgba(246,235,222,.25);color:#f6ebde}
+@media(min-width:860px){
+  .hero{padding:80px 0 60px}
+  .hero-grid{grid-template-columns:1.1fr .9fr;align-items:center}
+  .hero .ctas{flex-direction:row;align-items:center}
+}
+@keyframes steam{0%{opacity:0;transform:translateY(6px)}40%{opacity:.8}100%{opacity:0;transform:translateY(-14px)}}
+.steam path{animation:steam 3.2s ease-in-out infinite}
+.steam path:nth-child(2){animation-delay:.8s}
+.steam path:nth-child(3){animation-delay:1.6s}
+@keyframes float{50%{transform:translateY(-6px) rotate(8deg)}}
+.bean{animation:float 6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+
+/* ---------- Product list ---------- */
+.section{padding:56px 0}
+.section h2{font-size:clamp(1.7rem,4.5vw,2.4rem);font-weight:900;line-height:1.1;margin:8px 0 12px}
+.section .sub{color:var(--muted);max-width:560px}
+.section .eyebrow{color:var(--rust)}
+.cards{display:grid;gap:22px;margin-top:30px}
+@media(min-width:760px){.cards{grid-template-columns:1fr 1fr}}
+.card{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 2px 0 rgba(43,26,20,.04);border:1px solid rgba(43,26,20,.06);cursor:pointer;transition:transform .2s,box-shadow .2s;text-decoration:none;display:block}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.card .art{padding:26px;display:flex;justify-content:center}
+.card .art svg{height:240px;width:auto}
+.card .body{padding:22px 26px 26px}
+.card .ttl{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.card h3{font-size:1.6rem;font-weight:700}
+.card .caf{color:var(--muted);font-size:.85rem}
+.card p{color:#4a3a30;margin:10px 0 14px;font-size:.95rem}
+.card .chip{background:var(--cream);font-size:.78rem;padding:6px 12px}
+.card .price{border-top:1px solid var(--cream-2);margin-top:16px;padding-top:14px;font-size:1.45rem;font-weight:600}
+.card .go{display:inline-flex;align-items:center;gap:8px;margin-top:12px;color:#fff;padding:9px 18px;border-radius:999px;font-weight:700;font-size:.9rem}
+
+/* ---------- Product detail ---------- */
+.pd-top{background:var(--accent-bg);padding:22px 0 50px}
+.crumbs{font-size:.85rem;font-weight:600;margin-bottom:18px}
+.crumbs a{text-decoration:underline}
+.pd-grid{display:grid;gap:30px}
+@media(min-width:900px){.pd-grid{grid-template-columns:1fr 1fr;align-items:start}}
+.label{background:#fff;border-radius:16px;padding:22px 20px;box-shadow:var(--shadow);border-top:10px solid var(--accent-dark);font-size:.8rem}
+.label .lh{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:10px}
+.label .lh .nm{display:flex;align-items:center;gap:10px;font-family:var(--cond);font-size:clamp(1.3rem,5.5vw,1.9rem);line-height:1;min-width:0;color:var(--accent-dark);letter-spacing:.02em}
+.label .lh .nm svg{width:44px;height:44px;flex:none}
+.label .net{text-align:right;font-weight:800;font-size:1.5rem;line-height:1}
+.label .net small{display:block;font-size:.6rem;color:var(--muted);font-weight:500}
+.label .k{color:var(--muted);font-size:.68rem}
+.label .v{font-weight:800}
+.label .org div{display:flex;gap:6px;align-items:center;font-weight:800}
+.label .dot{width:8px;height:8px;border-radius:50%}
+.label .tri{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.label .prof{display:flex;justify-content:space-between;align-items:baseline;margin:6px 0}
+.label .prof b{font-size:1rem}
+.bars{display:grid;gap:6px}
+.bar{display:grid;grid-template-columns:80px 1fr;align-items:center;gap:10px}
+.bar .n{font-weight:800;font-size:.7rem;letter-spacing:.08em}
+.bar .t{height:16px;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden;background:#fff}
+.bar .f{height:100%;background:var(--accent-dark);border-radius:999px;color:#fff;font-size:.62rem;font-weight:800;padding-left:10px;display:flex;align-items:center}
+.label .notes{background:var(--cream);border-radius:6px;padding:8px 10px;margin:10px 0}
+.label .notes b{font-size:.78rem}
+.label .checks{display:flex;gap:14px;font-weight:700;margin:8px 0 10px;flex-wrap:wrap}
+.label .pr{border-top:2px solid var(--ink);padding-top:8px;display:flex;justify-content:space-between;align-items:flex-end;font-size:.68rem}
+.label .pr .big{font-size:1.5rem;font-weight:800;color:var(--accent-dark);text-align:right;line-height:1}
+.label .pr .big small{display:block;font-size:.6rem;color:var(--muted);font-weight:600}
+.pd-info .eyebrow{color:var(--accent-dark)}
+.pd-info h1{font-size:clamp(2.2rem,6vw,3.2rem);font-weight:900;margin:8px 0 10px;line-height:1.05}
+.pd-info p{max-width:520px}
+.pd-info .chips{margin:16px 0 22px}
+.pd-info .chip{background:rgba(255,255,255,.5)}
+.buy{background:#fff;border-radius:20px;padding:22px;box-shadow:var(--shadow);max-width:520px}
+.buy .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.buy .row .lbl{font-size:.85rem;color:var(--muted)}
+.buy .row .val{font-size:1.6rem;font-weight:600}
+.buy h4{font-size:.95rem;margin:16px 0 10px}
+.sizes{display:flex;flex-wrap:wrap;gap:8px}
+.sizes button{border:1.5px solid var(--ink);border-radius:10px;padding:8px 14px;font-weight:700;font-size:.9rem}
+.sizes button.on{background:var(--accent-dark);border-color:var(--accent-dark);color:#fff}
+.qty{display:flex;align-items:center;gap:18px;border:1.5px solid var(--ink);border-radius:999px;padding:6px 16px;font-weight:700}
+.qty button{font-size:1.2rem;width:22px}
+.buy hr{border:0;border-top:1px solid var(--cream-2);margin:16px 0}
+.buy .acts{display:grid;gap:10px;margin-top:16px}
+.buy .acts button{font-family:var(--cond);font-size:1.7rem;padding:8px;border-radius:999px;letter-spacing:.02em}
+.btn-out{border:2px solid var(--accent-dark)!important;color:var(--accent-dark)}
+.btn-fill{background:var(--accent-dark);color:#fff}
+.buy .fine{font-size:.74rem;color:var(--muted);margin-top:12px}
+
+.pd-sec{background:var(--accent-soft);padding:50px 0}
+.pd-sec .grid{display:grid;gap:22px}
+@media(min-width:900px){.pd-sec .grid{grid-template-columns:1fr 1fr}}
+.pd-sec .eyebrow{color:var(--accent-dark)}
+.pd-sec h2{font-size:1.9rem;font-weight:900;margin:8px 0 4px;line-height:1.1}
+.pd-sec .muted{color:var(--muted);font-size:.9rem;margin-bottom:18px}
+.pd-sec .bar{grid-template-columns:100px 1fr}
+.pd-sec .bar .t{height:22px}
+.pd-sec .bar .f{font-size:.72rem}
+.box{background:#fff;border-radius:20px;padding:24px;border:1px solid rgba(43,26,20,.06)}
+.sens{display:grid;gap:16px;margin-top:12px}
+.sens .h{display:flex;justify-content:space-between;font-weight:800;gap:10px}
+.sens .h span:last-child{color:var(--accent-dark);font-size:1.1rem}
+.sens .d{font-size:.82rem;color:var(--muted);margin:2px 0 6px}
+.sens .t{height:8px;background:var(--cream-2);border-radius:999px}
+.sens .t i{display:block;height:100%;border-radius:999px;background:var(--accent)}
+.src{font-size:.72rem;color:var(--muted);margin-top:16px}
+.who .chip{background:var(--cream)}
+.dots{display:flex;gap:4px;margin:6px 0 12px;flex-wrap:wrap}
+.dots i{width:20px;height:20px;border-radius:50%;border:2px solid var(--accent-dark)}
+.dots i.on{background:var(--accent-dark)}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 18px}
+.pills span{border:1.5px solid var(--accent-dark);color:var(--accent-dark);border-radius:999px;padding:5px 12px;font-weight:700;font-size:.8rem}
+.pills span.on{background:var(--accent-dark);color:#fff}
+.facts{display:grid;gap:10px}
+@media(min-width:700px){.facts{grid-template-columns:1fr 1fr}}
+.fact{background:var(--cream);border-radius:14px;padding:14px 16px}
+.fact small{display:block;color:var(--muted);font-size:.75rem}
+.fact b{font-size:.95rem}
+.other{background:var(--accent-dark);color:#fff;border-radius:22px;padding:24px;margin-top:22px}
+.other .eyebrow{color:var(--caramel)}
+.other h3{font-size:1.8rem;font-weight:800;margin:4px 0 6px}
+.other p{opacity:.85;font-size:.92rem}
+.other a{display:inline-block;margin-top:14px;background:#fff;color:var(--ink);padding:9px 20px;border-radius:999px;font-weight:800;text-decoration:none}
+
+/* ---------- Footer ---------- */
+footer{background:var(--espresso);color:#f1e5d6;padding:50px 0 30px}
+.ft{display:grid;gap:30px}
+@media(min-width:860px){.ft{grid-template-columns:1fr 1fr}}
+footer .brand{color:#fff;font-size:1.4rem;margin-bottom:12px}
+footer .brand svg{width:52px;height:52px}
+footer h4{font-size:1.05rem;margin:20px 0 8px;color:#fff}
+footer p,footer li{font-size:.95rem}
+footer ul{list-style:none;display:grid;gap:4px}
+footer label{display:block;font-size:.82rem;margin:10px 0 6px}
+footer input,footer textarea{width:100%;background:var(--espresso-2);border:1px solid rgba(255,255,255,.15);color:#fff;border-radius:10px;padding:12px 14px}
+footer textarea{min-height:90px;resize:vertical}
+footer input::placeholder,footer textarea::placeholder{color:rgba(241,229,214,.55)}
+footer .send{width:100%;margin-top:16px;background:var(--rust);color:#fff;border-radius:999px;padding:12px;font-weight:800;display:flex;justify-content:center;gap:8px;align-items:center}
+footer .note{font-size:.78rem;opacity:.75;margin-top:10px}
+footer .copy{border-top:1px solid rgba(255,255,255,.1);margin-top:30px;padding-top:18px;font-size:.8rem;opacity:.7}
+
+/* ---------- Cart drawer ---------- */
+.scrim{position:fixed;inset:0;background:rgba(20,10,6,.45);opacity:0;pointer-events:none;transition:.25s;z-index:80}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(420px,100%);background:var(--paper);z-index:90;transform:translateX(100%);transition:transform .3s;display:flex;flex-direction:column}
+body.cart-open .scrim{opacity:1;pointer-events:auto}
+body.cart-open .drawer{transform:none}
+.drawer header{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--cream-2)}
+.drawer header h3{font-size:1.3rem}
+.drawer .items{flex:1;overflow:auto;padding:14px 20px;display:grid;gap:12px;align-content:start}
+.ci{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;background:#fff;border-radius:14px;padding:10px 12px}
+.ci .sw{width:44px;height:50px;border-radius:8px}
+.ci small{color:var(--muted)}
+.ci .qty{padding:3px 10px;gap:10px;font-size:.85rem}
+.ci .rm{font-size:.75rem;color:var(--rust);text-decoration:underline;margin-top:4px}
+.drawer footer{background:none;color:var(--ink);padding:16px 20px 22px;border-top:1px solid var(--cream-2)}
+.drawer .tot{display:flex;justify-content:space-between;font-weight:800;font-size:1.2rem;margin-bottom:12px}
+.drawer .co{display:grid;gap:8px}
+.drawer .co a{text-align:center;padding:12px;border-radius:999px;font-weight:800;text-decoration:none}
+.empty{color:var(--muted);text-align:center;padding:40px 0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,40px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:999px;font-weight:700;font-size:.9rem;opacity:0;transition:.3s;z-index:100}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="hdr">
+    <a class="brand" href="#/"><span class="logo-slot"></span>AE Kahve</a>
+    <nav class="main">
+      <a href="#/" data-nav="home">Ana sayfa</a>
+      <div class="dd" id="dd">
+        <button class="dd-btn" type="button" aria-haspopup="true">Kahvelerimiz
+          <svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 1.5l5 5 5-5"/></svg>
+        </button>
+        <div class="dd-menu" id="ddMenu"></div>
+      </div>
+      <a href="#iletisim" data-nav="contact">İletişim</a>
+    </nav>
+    <button class="cart-btn" type="button" id="cartBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 10.2a2 2 0 002 1.6h7.7a2 2 0 002-1.5L21 8H6"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg>
+      Sepet (<span id="cartCount">0</span>)
+    </button>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<footer id="iletisim">
+  <div class="wrap ft">
+    <div>
+      <a class="brand" href="#/"><span class="logo-slot light"></span>AE Kahve</a>
+      <p>Taze kavrulmuş harman çekirdek kahve.<br>Sorularınız ve toptan siparişler için bize ulaşın.</p>
+      <h4>İletişim</h4>
+      <ul>
+        <li>Telefon: <a href="tel:+905333483911">0533 348 39 11</a></li>
+        <li>E-posta: <a href="mailto:emirhanaydemir2510@gmail.com">emirhanaydemir2510@gmail.com</a></li>
+        <li>Adres: Darıca / Kocaeli</li>
+        <li>Instagram: <a href="https://instagram.com/emrhnaydmr_" target="_blank" rel="noopener">@emrhnaydmr_</a></li>
+      </ul>
+    </div>
+    <form id="contactForm">
+      <h4 style="margin-top:0">Bize yazın</h4>
+      <label for="cName">Ad soyad</label>
+      <input id="cName" placeholder="Adınız ve soyadınız" required>
+      <label for="cMail">E-posta adresiniz</label>
+      <input id="cMail" type="email" placeholder="ornek@eposta.com" required>
+      <label for="cMsg">Mesajınız</label>
+      <textarea id="cMsg" placeholder="Sipariş, toptan satış ya da sorularınız..." required></textarea>
+      <button class="send" type="submit">
+        <svg width="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+        E-posta ile gönder
+      </button>
+      <p class="note">Mesajınız emirhanaydemir2510@gmail.com adresine iletilir.</p>
+    </form>
+  </div>
+  <div class="wrap"><p class="copy">© 2026 AE Kahve. Tüm hakları saklıdır.</p></div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Sepet">
+  <header><h3>Sepetiniz</h3><button type="button" id="closeCart" aria-label="Kapat" style="font-size:1.6rem">×</button></header>
+  <div class="items" id="cartItems"></div>
+  <footer id="cartFoot"></footer>
+</aside>
+<div class="toast" id="toast"></div>
+
+<script>
+/* =================== AYARLAR =================== */
+const SHOP = {
+  email: 'emirhanaydemir2510@gmail.com',
+  whatsapp: '905333483911',   // wa.me için ülke koduyla, başında + olmadan
+  kdv: 0.01                   // %1
+};
+
+/* =================== ÜRÜNLER ===================
+   Fiyatlar KDV hariç kg fiyatından hesaplanır (900 TL/kg → 250 g = 225 TL).
+   Büyük paketlerde farklı fiyat varsa sizes[].price ile tek tek yazılabilir. */
+const PRODUCTS = [
+  {
+    id:'gold', name:'Gold', short:'Kavrulmuş ceviz, karanfil, kiraz',
+    caffeine:'%1,98', kgPrice:900,
+    theme:{accent:'#a8832a', dark:'#7a5d17', bg:'#e6c66a', soft:'#f6ecd0', bag1:'#f1d77e', bag2:'#b8902c', cardBg:'linear-gradient(160deg,#f3e2a6,#e2c46a)', btn:'#a8832a'},
+    cardDesc:'Gölgede yetişen Amerika Arabica’ları ve Afrika Robusta’larından değerli bir harman. Kavrulmuş ceviz, karanfil ve kiraz.',
+    desc:'Gölgede yetişen Amerika Arabica’ları ve Afrika Robusta’larından oluşan değerli bir harman. Kavrulmuş ceviz ve kakao notaları ve ona keskin, meyvemsi bir tat veren baharat dokunuşlarıyla tanınır.',
+    cardTags:['250 g – 25 kg','Espresso 10/10'],
+    tags:['Kavrulmuş ceviz','Karanfil','Kakao','Kiraz'],
+    origin:[['Arabica','Orta Amerika'],['Robusta','Afrika']],
+    blend:'Harman (Blend)', bean:'Arabica + Robusta', process:'[İŞLEME]', roast:'[KAVRUM TARİHİ]',
+    profile:{AROMA:12,'GÖVDE':12,'ASİDİTE':11,DENGE:12,'YOĞUNLUK':12},
+    notes:'Patlamış mısır, karanfil · Kavrulmuş badem ve ceviz · Kakao, çikolata, kiraz',
+    sensory:[
+      ['Kavrulmuş kahve · Tahıl · Baharat',68,'Patlamış mısır, karanfil'],
+      ['Kuruyemiş',17,'Kavrulmuş badem ve ceviz'],
+      ['Tatlı · Şekerleme · Çikolata · Meyvemsi',15,'Kakao, çikolata, kiraz']
+    ],
+    whoTitle:'Kafelerden otellere, her ölçekte',
+    who:['Kafeler','Pastaneler','Restoranlar','Barlar ve gösteri mekânları','Otelcilik'],
+    service:{'Espresso':10,'Sütlü içecekler':7},
+    monthly:['< 5 kg','5–15 kg','16–30 kg','> 30 kg'],
+    position:['Ekonomik','Orta','Üst segment'],
+    otherDesc:'Kavrulmuş ceviz, karanfil ve kiraz notalarıyla değerli harman.'
+  },
+  {
+    id:'lote-superior', name:'Lote Superior', short:'Baharat, patlamış mısır, karamel',
+    caffeine:'%2,26', kgPrice:900,
+    theme:{accent:'#2f7a4f', dark:'#1f5a3a', bg:'#1f5a3a', soft:'#dcefe3', bag1:'#2e7a50', bag2:'#174a30', cardBg:'#dcefe3', btn:'#1f5a3a', darkHero:true},
+    cardDesc:'Belirgin ve aromatik; baharat ve patlamış mısır notalarıyla zengin, dengeli bir harman.',
+    desc:'Kahvenin en belirgin çeşitlerini bir araya getiren dengeli bir harman. Sonuç; belirgin ve aromatik lezzetiyle, baharat ve patlamış mısır notalarıyla zengin, üstün kaliteli bir içim.',
+    cardTags:['250 g – 25 kg','Sütlü içecek 8/10','Yıkanmış'],
+    tags:['Baharat','Patlamış mısır','Kavrulmuş badem ve ceviz','Karamel','Çikolata'],
+    origin:[['Arabica','Orta ve Güney Amerika'],['Robusta','Afrika']],
+    blend:'Harman (Blend)', bean:'Arabica + Robusta', process:'Yıkanmış (Washed)', roast:'02.12.2026',
+    profile:{AROMA:9,'GÖVDE':12,'ASİDİTE':9,DENGE:10,'YOĞUNLUK':12},
+    notes:'Baharat, patlamış mısır · Kavrulmuş badem ve ceviz · Karamel, çikolata',
+    sensory:[
+      ['Kavrulmuş kahve · Tahıl · Baharat',66,'Patlamış mısır, baharat'],
+      ['Kuruyemiş',20,'Kavrulmuş badem ve ceviz'],
+      ['Tatlı · Şekerleme · Çikolata',10,'Karamel, çikolata'],
+      ['Bitkisel · Meyvemsi',4,'']
+    ],
+    whoTitle:'Barlardan turizme, yoğun tempoya',
+    who:['Barlar','Gece kulüpleri','Fast food','Otelcilik ve turizm'],
+    service:{'Espresso':7,'Sütlü içecekler':8},
+    monthly:['5–15 kg','16–30 kg'],
+    position:['Ekonomik','Orta'],
+    otherDesc:'Baharat, patlamış mısır ve karamel notalarıyla dengeli harman.'
+  }
+];
+const SIZES = [['250 g',0.25],['500 g',0.5],['1 kg',1],['10 kg',10],['25 kg',25]];
+const MONTHLY_ALL = ['< 5 kg','5–15 kg','16–30 kg','> 30 kg'];
+const POSITION_ALL = ['Ekonomik','Orta','Üst segment'];
+
+/* =================== YARDIMCILAR =================== */
+const $ = s => document.querySelector(s);
+const tl = n => n.toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2}) + ' TL';
+const net = (p,kg) => p.kgPrice*kg;
+const gross = (p,kg) => Math.round(net(p,kg)*(1+SHOP.kdv)*100)/100;
+const two = n => String(n).padStart(2,'0');
+
+function logo(light){
+  /* AE Kahve logosu (vektör) – light=true ise beyaz daire zeminli (koyu alanlar için) */
+  const bean=(x,y,r,sc)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${sc})"><ellipse rx="5" ry="7" fill="#6b3d24"/><ellipse rx="5" ry="7" fill="none" stroke="#3f2416" stroke-width="1"/><path d="M-.6 -6.4c2 3 -2 5 .4 6.6s1.4 3.6 .2 6" stroke="#fff" stroke-width="1.1" fill="none" stroke-linecap="round"/></g>`;
+  return `<svg viewBox="0 0 100 100" aria-label="AE Kahve logosu" role="img">
+  ${light?'<circle cx="50" cy="50" r="49" fill="#fff"/>':''}
+  <g transform="translate(51 56) rotate(-24)">
+    <ellipse rx="29" ry="36" fill="#3f2416"/>
+    <ellipse cx="-1.6" cy="-.6" rx="27.4" ry="35" fill="#6b3d24"/>
+    <path d="M-21 -14c-4 12 -2 26 6 36" stroke="#9a6a4a" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".75"/>
+    <path d="M-3 -36.5c6 6 4 16 0 24s-5 15 3 21 6 15 3 28" stroke="#fff" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+  </g>
+  <text x="34" y="67" text-anchor="middle" font-family="'Great Vibes','Brush Script MT',cursive" font-size="24" fill="#fff">A</text>
+  <text x="68" y="67" text-anchor="middle" font-family="'Great Vibes','Brush Script MT',cursive" font-size="24" fill="#fff">E</text>
+  ${bean(13,40,25,.9)}${bean(80,25,-20,1.05)}${bean(88,44,20,.75)}
+  </svg>`;
+}
+function bag(p,h=240){
+  const t=p.theme, id='g'+p.id;
+  return `<svg viewBox="0 0 200 260" style="height:${h}px" aria-label="${p.name} paket">
+  <defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${t.bag1}"/><stop offset="1" stop-color="${t.bag2}"/></linearGradient></defs>
+  <ellipse cx="100" cy="250" rx="80" ry="8" fill="rgba(0,0,0,.12)"/>
+  <rect x="34" y="8" width="132" height="18" rx="4" fill="${t.bag2}" opacity=".85"/>
+  <path d="M30 24h140l6 210a10 10 0 01-10 10H34a10 10 0 01-10-10z" fill="url(#${id})"/>
+  <path d="M30 24h20l-6 220H34a10 10 0 01-10-10z" fill="#fff" opacity=".12"/>
+  <circle cx="100" cy="100" r="30" fill="#fff"/>
+  <g transform="translate(76 76) scale(1)">${logo(false).replace('<svg viewBox="0 0 100 100"','<svg x="-2" y="-2" width="52" height="52" viewBox="0 0 100 100"')}</g>
+  <text x="100" y="168" text-anchor="middle" font-family="'Bebas Neue',Oswald,sans-serif" font-size="${p.name.length>6?18:28}" fill="${t.darkHero?'#f3e3b0':'#3b2a0c'}" letter-spacing="1">${p.name.toUpperCase()}</text>
+  <text x="100" y="186" text-anchor="middle" font-family="Archivo,sans-serif" font-size="7.5" letter-spacing="2" fill="${t.darkHero?'#f3e3b0':'#3b2a0c'}">ÇEKİRDEK KAHVE</text>
+  </svg>`;
+}
+function cupSVG(){
+  return `<svg class="cup" viewBox="0 0 400 360" aria-hidden="true">
+  <defs><radialGradient id="cf" cx=".45" cy=".4"><stop offset="0" stop-color="#8a4d2c"/><stop offset="1" stop-color="#4a2516"/></radialGradient>
+  <radialGradient id="glow"><stop offset="0" stop-color="#5a3322" stop-opacity=".6"/><stop offset="1" stop-color="#2b1a14" stop-opacity="0"/></radialGradient></defs>
+  <circle cx="200" cy="210" r="170" fill="url(#glow)"/>
+  ${[[60,90,-20],[330,80,30],[40,250,10],[350,240,-35],[90,320,40],[300,330,-10],[250,40,15],[140,50,-30]].map(([x,y,r])=>`<g class="bean" style="animation-delay:${(x%7)/2}s"><ellipse cx="${x}" cy="${y}" rx="9" ry="13" fill="#6b3a24" transform="rotate(${r} ${x} ${y})"/><path d="M${x} ${y-11}q-4 11 0 22" stroke="#2b1a14" stroke-width="1.6" fill="none" transform="rotate(${r} ${x} ${y})"/></g>`).join('')}
+  <g class="steam" stroke="#e9dccd" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8">
+    <path d="M175 95c-10-14 10-20 0-36"/><path d="M200 90c-10-14 10-22 0-40"/><path d="M225 95c-10-14 10-20 0-36"/></g>
+  <circle cx="200" cy="215" r="112" fill="#f6efe6"/>
+  <circle cx="200" cy="215" r="98" fill="#e9dfd2"/>
+  <rect x="284" y="196" width="40" height="22" rx="11" fill="#f6efe6"/>
+  <circle cx="200" cy="212" r="80" fill="#fffaf3"/>
+  <circle cx="200" cy="212" r="66" fill="url(#cf)"/>
+  <path d="M200 252c-30-20-42-36-34-52 7-13 24-13 34 0 10-13 27-13 34 0 8 16-4 32-34 52z" fill="#f1dcc0"/>
+  <path d="M200 205v42" stroke="#c99a6e" stroke-width="2"/>
+  </svg>`;
+}
+
+/* =================== SEPET =================== */
+let cart = [];
+try{ cart = JSON.parse(localStorage.getItem('aeCart')||'[]'); }catch(e){ cart=[]; }
+function saveCart(){ try{ localStorage.setItem('aeCart',JSON.stringify(cart)); }catch(e){} renderCart(); }
+function addToCart(pid,size,qty){
+  const f = cart.find(i=>i.pid===pid && i.size===size);
+  if(f) f.qty+=qty; else cart.push({pid,size,qty});
+  saveCart(); toast('Sepete eklendi');
+}
+function cartLine(i){ const p=PRODUCTS.find(x=>x.id===i.pid), s=SIZES.find(x=>x[0]===i.size); return {p,s,unit:gross(p,s[1]),total:gross(p,s[1])*i.qty}; }
+function orderText(){
+  let t='Merhaba, AE Kahve sipariş vermek istiyorum:\n';
+  let sum=0;
+  cart.forEach(i=>{const l=cartLine(i); sum+=l.total; t+=`- ${l.p.name} ${i.size} x ${i.qty} = ${tl(l.total)}\n`;});
+  return t+`Toplam (KDV dahil): ${tl(sum)}`;
+}
+function renderCart(){
+  $('#cartCount').textContent = cart.reduce((a,i)=>a+i.qty,0);
+  const box=$('#cartItems'), foot=$('#cartFoot');
+  if(!cart.length){ box.innerHTML='<p class="empty">Sepetiniz boş.</p>'; foot.innerHTML=''; return; }
+  let sum=0;
+  box.innerHTML = cart.map((i,idx)=>{const l=cartLine(i); sum+=l.total; return `
+    <div class="ci"><div class="sw" style="background:linear-gradient(160deg,${l.p.theme.bag1},${l.p.theme.bag2})"></div>
+    <div><b>${l.p.name}</b><br><small>${i.size} · ${tl(l.unit)}</small><br><button class="rm" data-rm="${idx}">Kaldır</button></div>
+    <div class="qty"><button data-dec="${idx}">−</button><span>${i.qty}</span><button data-inc="${idx}">+</button></div></div>`;}).join('');
+  const msg=encodeURIComponent(orderText());
+  foot.innerHTML = `<div class="tot"><span>Toplam</span><span>${tl(sum)}</span></div>
+    <div class="co">
+      <a href="https://wa.me/${SHOP.whatsapp}?text=${msg}" target="_blank" rel="noopener" style="background:#1f7a46;color:#fff">WhatsApp ile sipariş ver</a>
+      <a href="mailto:${SHOP.email}?subject=${encodeURIComponent('AE Kahve sipariş')}&body=${msg}" style="border:2px solid var(--ink)">E-posta ile sipariş ver</a>
+    </div>`;
+}
+$('#cartItems').addEventListener('click',e=>{
+  const t=e.target, d=t.dataset;
+  if(d.rm!==undefined) cart.splice(+d.rm,1);
+  else if(d.inc!==undefined) cart[+d.inc].qty++;
+  else if(d.dec!==undefined){ if(--cart[+d.dec].qty<1) cart.splice(+d.dec,1); }
+  else return;
+  saveCart();
+});
+const openCart=()=>document.body.classList.add('cart-open');
+const closeCart=()=>document.body.classList.remove('cart-open');
+$('#cartBtn').onclick=openCart; $('#closeCart').onclick=closeCart; $('#scrim').onclick=closeCart;
+
+function toast(m){ const t=$('#toast'); t.textContent=m; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),1800); }
+
+/* =================== SAYFALAR =================== */
+function homePage(){
+  const flavors=['Karamel','Çikolata','Kavrulmuş badem','Ceviz','Kakao','Kiraz','Baharat','Patlamış mısır','Karanfil'];
+  return `
+  <section class="hero"><div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">Taze kavrulmuş · Çekirdek harmanlar</div>
+        <h1>Güne kremalı bir <span>merhaba.</span></h1>
+        <p class="lead">Karamel, çikolata ve kavrulmuş badem notalarıyla iki harman. Amerika’nın Arabica’sı, Afrika’nın Robusta’sı; fincanınızda dengeli, gövdeli ve sıcacık.</p>
+        <div class="ctas">
+          <a class="btn-cond btn-rust" href="#kahvelerimiz">Hemen sipariş ver</a>
+          <a class="btn-ghost" href="#kahvelerimiz">Kahvelerimizi keşfet</a>
+        </div>
+      </div>
+      <div>${cupSVG()}</div>
+    </div>
+    <div class="chips">${flavors.map(f=>`<span class="chip">${f}</span>`).join('')}</div>
+  </div></section>
+
+  <section class="section" id="kahvelerimiz"><div class="wrap">
+    <div class="eyebrow">Kahvelerimiz</div>
+    <h2>Fincanınıza göre seçin</h2>
+    <p class="sub">Bir kahveye tıklayın; detaylarını görün, sepete ekleyin ya da hemen satın alın.</p>
+    <div class="cards">
+      ${PRODUCTS.map(p=>`
+      <a class="card" href="#/kahve/${p.id}">
+        <div class="art" style="background:${p.theme.cardBg}">${bag(p)}</div>
+        <div class="body">
+          <div class="ttl"><h3>${p.name}</h3><span class="caf">Kafein ${p.caffeine}</span></div>
+          <p>${p.cardDesc}</p>
+          <div class="chips">${p.cardTags.map(t=>`<span class="chip">${t}</span>`).join('')}</div>
+          <div class="price">${tl(gross(p,.25)).replace(' TL',' TL’den')}</div>
+          <span class="go" style="background:${p.theme.btn}">Detaylar ve satın al →</span>
+        </div>
+      </a>`).join('')}
+    </div>
+  </div></section>`;
+}
+
+function bars(p){ return `<div class="bars">${Object.entries(p.profile).map(([k,v])=>`
+  <div class="bar"><span class="n">${k}</span><span class="t"><span class="f" style="width:${v/15*100}%">${two(v)}/15</span></span></div>`).join('')}</div>`; }
+
+function productPage(p){
+  const other = PRODUCTS.find(x=>x.id!==p.id);
+  const t=p.theme, onDark=!!t.darkHero;
+  const r=document.documentElement.style;
+  r.setProperty('--accent',t.accent); r.setProperty('--accent-dark',t.dark);
+  r.setProperty('--accent-bg',t.bg); r.setProperty('--accent-soft',t.soft);
+  const g25=gross(p,.25), n25=net(p,.25);
+  const priceBlock = `Fiyat: ${tl(n25)} · KDV (%1): ${tl(g25-n25)}<br>Kg fiyatı: ${tl(p.kgPrice)} + KDV (${tl(p.kgPrice*(1+SHOP.kdv))} KDV dahil)`;
+  return `
+  <section class="pd-top" style="${onDark?'color:#f4ede3':''}"><div class="wrap">
+    <div class="crumbs"><a href="#/">Ana sayfa</a> / <a href="#kahvelerimiz" data-home-anchor>Kahvelerimiz</a> / ${p.name}</div>
+    <div class="pd-grid">
+      <div class="label" style="color:var(--ink)">
+        <div class="lh"><div class="nm">${logo(false)}${p.name.toUpperCase()}</div><div class="net">250 g<small>net</small></div></div>
+        <div class="k">Menşe / Yöre</div>
+        <div class="org">${p.origin.map((o,i)=>`<div><span class="dot" style="background:${i?'#7a3d26':t.accent}"></span>${o[0]}: ${o[1]}</div>`).join('')}</div>
+        <div class="tri">
+          <div><div class="k">Tek yöre / harman</div><div class="v">${p.blend}</div></div>
+          <div><div class="k">Çekirdek türü</div><div class="v">${p.bean}</div></div>
+          <div><div class="k">İşleme yöntemi</div><div class="v">${p.process}</div></div>
+        </div>
+        <div class="prof"><span class="k">Profil (15 üzerinden)</span><span><span class="k">Kafein</span> <b>${p.caffeine}</b></span></div>
+        ${bars(p)}
+        <div class="notes"><div class="k">Tadım notaları</div><b>${p.notes}</b></div>
+        <div class="tri">
+          <div><div class="k">Kavrum tarihi</div><div class="v">${p.roast}</div></div>
+          <div><div class="k">En iyi tüketim</div><div class="v">7–45 gün içinde</div></div>
+          <div><div class="k">Ürün formu</div><div class="v">Çekirdek</div></div>
+        </div>
+        <div class="checks"><span>✓ Tek yönlü hava valfi</span><span>✓ Kilitli (zip) ağız</span></div>
+        <div class="pr"><div>Fiyat: ${tl(n25)}<br>KDV (%1): ${tl(g25-n25)}<br>Kg fiyatı: ${tl(p.kgPrice*(1+SHOP.kdv))} (KDV dahil)</div>
+          <div class="big"><small>KDV dahil</small>${tl(g25)}</div></div>
+      </div>
+
+      <div class="pd-info">
+        <div class="eyebrow" style="${onDark?'color:#f3d27a':''}">Çekirdek harman · Kafein ${p.caffeine}</div>
+        <h1>${p.name}</h1>
+        <p>${p.desc}</p>
+        <div class="chips">${p.tags.map(x=>`<span class="chip" style="${onDark?'background:rgba(255,255,255,.12)':''}">${x}</span>`).join('')}</div>
+        <div class="buy" id="buy" style="color:var(--ink)">
+          <div class="row"><span class="lbl" id="bSizeLbl">250 g · KDV dahil</span><span class="val" id="bUnit">${tl(g25)}</span></div>
+          <h4>Paket boyutu</h4>
+          <div class="sizes" id="sizes">${SIZES.map((s,i)=>`<button type="button" data-size="${s[0]}" class="${i?'':'on'}">${s[0]}</button>`).join('')}</div>
+          <div class="row" style="margin-top:16px"><b>Adet</b>
+            <div class="qty"><button type="button" id="qDec">−</button><span id="qVal">1</span><button type="button" id="qInc">+</button></div></div>
+          <hr>
+          <div class="row"><b>Toplam</b><span class="val" id="bTotal">${tl(g25)}</span></div>
+          <div class="acts">
+            <button type="button" class="btn-out" id="addBtn">SEPETE EKLE</button>
+            <button type="button" class="btn-fill" id="buyBtn">HEMEN SATIN AL</button>
+          </div>
+          <p class="fine">${priceBlock}<br>Certif – ürün ve süreç sertifikalı kalite kontrol</p>
+        </div>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="pd-sec"><div class="wrap grid">
+    <div>
+      <div class="eyebrow">Harman kimliği</div>
+      <h2>Tadım profili</h2>
+      <p class="muted">15 üzerinden puanlama</p>
+      ${bars(p)}
+    </div>
+    <div class="box">
+      <div class="eyebrow">Duyusal profil</div>
+      <h2>Fincanda neler var?</h2>
+      <div class="sens">${p.sensory.map(s=>`<div>
+        <div class="h"><span>${s[0]}</span><span>%${s[1]}</span></div>
+        ${s[2]?`<div class="d">${s[2]}</div>`:''}
+        <div class="t"><i style="width:${s[1]}%"></i></div></div>`).join('')}</div>
+      <p class="src">Kaynak: World Coffee Research duyusal sözlüğü</p>
+    </div>
+  </div></section>
+
+  <section class="section"><div class="wrap">
+    <div class="eyebrow" style="color:var(--accent-dark)">Kimler için?</div>
+    <h2>${p.whoTitle}</h2>
+    <div class="chips who" style="margin:16px 0 24px">${p.who.map(w=>`<span class="chip">${w}</span>`).join('')}</div>
+    <div class="pd-grid">
+      <div class="box">
+        <h3>Servis türü</h3>
+        ${Object.entries(p.service).map(([k,v])=>`<div style="margin-top:12px;font-weight:700;font-size:.9rem">${k} · ${v}/10</div>
+          <div class="dots">${Array.from({length:10},(_,i)=>`<i class="${i<v?'on':''}"></i>`).join('')}</div>`).join('')}
+        <h3 style="margin-top:12px">Aylık tüketim</h3>
+        <div class="pills">${MONTHLY_ALL.map(m=>`<span class="${p.monthly.includes(m)?'on':''}">${m}</span>`).join('')}</div>
+        <h3>Konumlandırma</h3>
+        <div class="pills">${POSITION_ALL.map(m=>`<span class="${p.position.includes(m)?'on':''}">${m}</span>`).join('')}</div>
+      </div>
+      <div>
+        <div class="facts">
+          <div class="fact"><small>Menşe</small><b>${p.origin.map(o=>o[0]+': '+o[1]).join(' · ')}</b></div>
+          <div class="fact"><small>Çekirdek türü</small><b>${p.bean}</b></div>
+          <div class="fact"><small>İşleme yöntemi</small><b>${p.process}</b></div>
+          <div class="fact"><small>Kafein</small><b>${p.caffeine}</b></div>
+          <div class="fact"><small>Kavrum tarihi</small><b>${p.roast}</b></div>
+          <div class="fact"><small>En iyi tüketim</small><b>7–45 gün içinde</b></div>
+          <div class="fact"><small>Ürün formu</small><b>Çekirdek</b></div>
+          <div class="fact"><small>Ambalaj</small><b>Tek yönlü valf · Zip kilit</b></div>
+        </div>
+        <div class="other" style="background:${other.theme.darkHero?'#173e2a':'#5a4310'}">
+          <div class="eyebrow">Diğer harmanımız</div>
+          <h3>${other.name}</h3>
+          <p>${other.otherDesc}</p>
+          <a href="#/kahve/${other.id}">Keşfet</a>
+        </div>
+      </div>
+    </div>
+  </div></section>`;
+}
+
+function bindProduct(p){
+  let size='250 g', qty=1;
+  const upd=()=>{
+    const kg=SIZES.find(s=>s[0]===size)[1], u=gross(p,kg);
+    $('#bSizeLbl').textContent=`${size} · KDV dahil`;
+    $('#bUnit').textContent=tl(u); $('#bTotal').textContent=tl(u*qty); $('#qVal').textContent=qty;
+  };
+  $('#sizes').addEventListener('click',e=>{const b=e.target.closest('button'); if(!b)return;
+    document.querySelectorAll('#sizes button').forEach(x=>x.classList.toggle('on',x===b)); size=b.dataset.size; upd();});
+  $('#qInc').onclick=()=>{qty++;upd();};
+  $('#qDec').onclick=()=>{if(qty>1)qty--;upd();};
+  $('#addBtn').onclick=()=>addToCart(p.id,size,qty);
+  $('#buyBtn').onclick=()=>{addToCart(p.id,size,qty); openCart();};
+}
+
+/* =================== ROUTER =================== */
+function route(){
+  const h=location.hash||'#/';
+  const m=h.match(/^#\/kahve\/([\w-]+)/);
+  const app=$('#app');
+  document.querySelectorAll('[data-nav]').forEach(a=>a.classList.remove('active'));
+  if(m){
+    const p=PRODUCTS.find(x=>x.id===m[1]);
+    if(p){ app.innerHTML=productPage(p); bindProduct(p); document.title=`${p.name} · AE Kahve`; window.scrollTo(0,0); return; }
+  }
+  if(h.startsWith('#/')||h==='#'){ app.innerHTML=homePage(); document.title='AE Kahve · Taze kavrulmuş çekirdek harmanlar'; window.scrollTo(0,0); document.querySelector('[data-nav=home]').classList.add('active'); }
+}
+// Ürün sayfasındayken "#kahvelerimiz" linki ana sayfaya dönüp kaydırsın
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href="#kahvelerimiz"]');
+  if(a && !document.getElementById('kahvelerimiz')){ e.preventDefault(); location.hash='#/'; setTimeout(()=>document.getElementById('kahvelerimiz')?.scrollIntoView(),50); }
+  if(a && document.getElementById('kahvelerimiz')){ e.preventDefault(); document.getElementById('kahvelerimiz').scrollIntoView(); }
+  const c=e.target.closest('a[href="#iletisim"]');
+  if(c){ e.preventDefault(); document.getElementById('iletisim').scrollIntoView(); }
+});
+
+/* Dropdown */
+$('#ddMenu').innerHTML = PRODUCTS.map(p=>`<a href="#/kahve/${p.id}"><span class="sw" style="background:linear-gradient(160deg,${p.theme.bag1},${p.theme.bag2})"></span><span><b>${p.name}</b><small>${p.short}</small></span></a>`).join('');
+$('.dd-btn').onclick=e=>{e.stopPropagation(); $('#dd').classList.toggle('open');};
+document.addEventListener('click',()=>$('#dd').classList.remove('open'));
+
+/* Logolar */
+document.querySelectorAll('.logo-slot').forEach(s=>s.outerHTML=logo(s.classList.contains('light')));
+
+/* İletişim formu → mailto */
+$('#contactForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const n=$('#cName').value, m=$('#cMail').value, msg=$('#cMsg').value;
+  location.href=`mailto:${SHOP.email}?subject=${encodeURIComponent('AE Kahve – '+n)}&body=${encodeURIComponent(msg+'\n\n'+n+' ('+m+')')}`;
+});
+
+window.addEventListener('hashchange',()=>{ if(location.hash.startsWith('#/')||location.hash==='') route(); });
+route(); renderCart();
+</script>
+</body>
+</html>
