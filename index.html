@@ -326,12 +326,12 @@ const SHOP = {
 };
 
 /* =================== ÜRÜNLER ===================
-   Fiyatlar KDV hariç kg fiyatından hesaplanır (900 TL/kg → 250 g = 225 TL).
+   Fiyatlar KDV hariç kg fiyatından hesaplanır (1.075 TL/kg + %1 KDV → 250 g = 268,75 TL + KDV).
    Büyük paketlerde farklı fiyat varsa sizes[].price ile tek tek yazılabilir. */
 const PRODUCTS = [
   {
     id:'gold', name:'Gold', short:'Kavrulmuş ceviz, karanfil, kiraz',
-    caffeine:'%1,98', kgPrice:900,
+    caffeine:'%1,98', kgPrice:1075,
     theme:{accent:'#a8832a', dark:'#7a5d17', bg:'#e6c66a', soft:'#f6ecd0', bag1:'#f1d77e', bag2:'#b8902c', cardBg:'linear-gradient(160deg,#f3e2a6,#e2c46a)', btn:'#a8832a'},
     cardDesc:'Gölgede yetişen Amerika Arabica’ları ve Afrika Robusta’larından değerli bir harman. Kavrulmuş ceviz, karanfil ve kiraz.',
     desc:'Gölgede yetişen Amerika Arabica’ları ve Afrika Robusta’larından oluşan değerli bir harman. Kavrulmuş ceviz ve kakao notaları ve ona keskin, meyvemsi bir tat veren baharat dokunuşlarıyla tanınır.',
@@ -355,7 +355,7 @@ const PRODUCTS = [
   },
   {
     id:'lote-superior', name:'Lote Superior', short:'Baharat, patlamış mısır, karamel',
-    caffeine:'%2,26', kgPrice:900,
+    caffeine:'%2,26', kgPrice:1075,
     theme:{accent:'#2f7a4f', dark:'#1f5a3a', bg:'#1f5a3a', soft:'#dcefe3', bag1:'#2e7a50', bag2:'#174a30', cardBg:'#dcefe3', btn:'#1f5a3a', darkHero:true},
     cardDesc:'Belirgin ve aromatik; baharat ve patlamış mısır notalarıyla zengin, dengeli bir harman.',
     desc:'Kahvenin en belirgin çeşitlerini bir araya getiren dengeli bir harman. Sonuç; belirgin ve aromatik lezzetiyle, baharat ve patlamış mısır notalarıyla zengin, üstün kaliteli bir içim.',
